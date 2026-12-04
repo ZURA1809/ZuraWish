@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZuraWish ✨</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fff0f5;margin:0;padding:20px;text-align:center}
+h1{color:#ff4d8d;font-size:42px}
+p{color:#666}
+.box{background:white;max-width:500px;margin:20px auto;padding:20px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.1)}
+input{width:70%;padding:12px;border-radius:10px;border:2px solid #ffb3cd;font-size:16px}
+button{padding:12px 18px;border:none;border-radius:10px;background:#ff4d8d;color:white;font-size:16px;cursor:pointer}
+ul{list-style:none;padding:0;text-align:left}
+li{background:#fff0f5;padding:12px;margin:8px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
+li.done{opacity:0.5;text-decoration:line-through}
+li span{cursor:pointer}
+</style>
+</head>
+<body>
+<h1>💖 ZuraWish 💖</h1>
+<p>Moje želje - klikni na želju kad se ostvari!</p>
+<div class="box">
+<input id="wishInput" placeholder="Upiši svoju želju...">
+<button onclick="addWish()">Dodaj ✨</button>
+<ul id="list"></ul>
+</div>
+<script>
+let wishes = JSON.parse(localStorage.getItem('zurawish') || '["Novi mobitel 📱","Putovanje ✈️","Slusalice 🎧"]');
+function render(){
+  let list = document.getElementById('list');
+  list.innerHTML = '';
+  wishes.forEach((w,i)=>{
+    let li = document.createElement('li');
+    li.innerHTML = '<span onclick="done('+i+')">'+w+'</span> <span onclick="del('+i+')">❌</span>';
+    list.appendChild(li);
+  });
+  localStorage.setItem('zurawish', JSON.stringify(wishes));
+}
+function addWish(){
+  let inp = document.getElementById('wishInput');
+  if(inp.value.trim()=='') return;
+  wishes.push(inp.value);
+  inp.value='';
+  render();
+}
+function del(i){ wishes.splice(i,1); render(); }
+function done(i){ alert('Bravo! Ostvarila se želja: ' + wishes[i] + ' 🎉'); }
+render();
+</script>
+</body>
+</html>
