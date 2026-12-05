@@ -3,78 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZuraWish ✨</title>
+<title>ZuraWish - Napravi čestitku</title>
 <style>
-body{font-family:Arial,sans-serif;background:#fff0f5;margin:0;padding:15px;text-align:center}
-h1{color:#ff4d8d;font-size:38px;margin:10px 0 5px 0}
-p{color:#666}
-.box{background:white;max-width:520px;margin:15px auto;padding:18px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.1)}
-h3{color:#ff4d8d;margin:15px 0 8px 0}
-.btn{padding:11px 14px;margin:5px;border:2px solid #ffb3cd;border-radius:20px;background:#fff0f5;font-size:16px;cursor:pointer}
-.btn.aktivan{background:#ff4d8d;color:white;border-color:#ff4d8d}
-#generiraj{padding:14px 22px;border:none;border-radius:12px;background:#ff4d8d;color:white;font-size:18px;cursor:pointer;margin-top:15px;width:90%}
-#card{display:none;max-width:520px;margin:20px auto;background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffecd2);padding:28px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
-#card h2{font-size:30px;color:#d6336c;margin:5px 0}
-#card p{font-size:19px;color:#333;line-height:1.5}
-#posalji{display:block;width:90%;margin:12px auto 0 auto;padding:14px;border:none;border-radius:12px;background:#25D366;color:white;font-size:18px;cursor:pointer}
+body{font-family:Arial,sans-serif;background:#fff5f7;margin:0;padding:15px}
+h1{text-align:center;font-size:26px}
+.card{background:white;max-width:560px;margin:0 auto;padding:20px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.08)}
+.tabs{display:flex;background:#ffeef2;padding:5px;border-radius:12px;margin-bottom:15px}
+.tabs button{flex:1;padding:11px;border:none;border-radius:9px;font-size:15px;cursor:pointer;background:transparent}
+.tabs button.aktivan{background:#ff4d6d;color:white;font-weight:bold}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 5px 0}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid #ffd1dc;border-radius:10px;font-size:15px;box-sizing:border-box;background:#fffafb}
+.red{display:flex;gap:10px}
+.red>div{flex:1}
+#mojaPoruka{display:none}
+.mainbtn{width:100%;padding:14px;border:none;border-radius:12px;background:#ff4d6d;color:white;font-size:17px;font-weight:bold;cursor:pointer;margin-top:18px}
+#previewCard{display:none;max-width:560px;margin:20px auto;background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffecd2);padding:28px;border-radius:25px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.15);position:relative;overflow:hidden}
+#prevEmoji{font-size:55px}
+#prevTitle{font-size:30px;color:#d6336c;margin:5px 0}
+#prevText{font-size:18px;color:#333;line-height:1.6}
+#prevImg{display:none;width:100%;border-radius:14px;margin-top:10px;object-fit:cover}
+#prevSign{font-weight:bold;margin-top:12px}
+#prevDate{font-size:13px;color:#777}
+.smallbtn{padding:11px 12px;border:none;border-radius:10px;font-size:14px;cursor:pointer;margin:4px}
+.check{font-size:14px;margin-top:10px}
+@media print{body *{visibility:hidden} #previewCard, #previewCard *{visibility:visible} #previewCard{position:absolute;top:0;left:0;width:100%;max-width:none} .noPrint{display:none!important}}
 </style>
 </head>
 <body>
-<h1>💖 ZuraWish 💖</h1>
-<p>Samo klikaj - ne moraš ništa pisati!</p>
+<h1>❤️ Napravi čestitku</h1>
 
-<div class="box">
-<h3>1. Odaberi povod:</h3>
-<button class="btn povod" onclick="odaberi(this,'povod','🎂 Rođendan')">🎂 Rođendan</button>
-<button class="btn povod" onclick="odaberi(this,'povod','🎄 Božić')">🎄 Božić</button>
-<button class="btn povod" onclick="odaberi(this,'povod','🎉 Nova godina')">🎉 Nova godina</button>
-<button class="btn povod" onclick="odaberi(this,'povod','💌 Valentinovo')">💌 Valentinovo</button>
-<button class="btn povod" onclick="odaberi(this,'povod','🎓 Matura')">🎓 Matura</button>
-<button class="btn povod" onclick="odaberi(this,'povod','❤️ Samo tako')">❤️ Samo tako</button>
-
-<h3>2. Odaberi poruku:</h3>
-<button class="btn poruka" onclick="odaberi(this,'poruka','Želim ti sve najbolje, puno sreće, zdravlja i ljubavi! 💖')">Sve najbolje 💖</button>
-<button class="btn poruka" onclick="odaberi(this,'poruka','Neka ti se ostvare sve želje! Ti si najbolji/a! ✨')">Neka se ostvare želje ✨</button>
-<button class="btn poruka" onclick="odaberi(this,'poruka','Hvala ti što postojiš! Najbolji/a si! 🥰')">Hvala ti što postojiš 🥰</button>
-<button class="btn poruka" onclick="odaberi(this,'poruka','Sretno! Uživaj u svom danu, zaslužio/a si najbolje! 🎉')">Uživaj u danu 🎉</button>
-
-<button id="generiraj" onclick="generiraj()">Generiraj čestitku ✨</button>
+<div class="card noPrint">
+<div class="tabs">
+<button id="tabAuto" class="aktivan" onclick="setMod('auto')">✨ Napravi za mene</button>
+<button id="tabSam" onclick="setMod('sam')">✏️ Ja ću sam</button>
 </div>
 
-<div id="card">
-<div style="font-size:55px" id="cardEmoji">🎂</div>
-<h2 id="cardNaslov"></h2>
-<p id="cardTekst"></p>
-<p><b>S ljubavlju, Zura 💖</b></p>
-<button id="posalji" onclick="posalji()">Pošalji na WhatsApp 💬</button>
+<label>Za koga je čestitka?</label>
+<input id="zaKoga" placeholder="Npr. Noa" value="Noa">
+<label>Od koga je?</label>
+<input id="odKoga" placeholder="Npr. Marko" value="Marko">
+
+<div class="red">
+<div><label>Prigoda</label>
+<select id="prigoda">
+<option>Rođendan</option><option>Božić</option><option>Nova godina</option><option>Valentinovo</option><option>Matura</option><option>Vjenčanje</option><option>Samo tako</option>
+</select></div>
+<div><label>Godina (ako treba)</label>
+<input id="godina" type="number" placeholder="Npr. 10" value="10"></div>
+</div>
+
+<div class="red">
+<div><label>Odnos</label>
+<select id="odnos"><option>Prijatelj</option><option>Najbolji prijatelj</option><option>Cura / Dečko</option><option>Brat / Sestra</option><option>Mama / Tata</option><option>Razred</option></select></div>
+<div><label>Ton</label>
+<select id="ton"><option>Smiješno</option><option>Slatko</option><option>Emotivno</option><option>Kratko i cool</option></select></div>
+</div>
+
+<label>Dužina</label>
+<select id="duzina"><option>Kratka</option><option selected>Srednja</option><option>Duga</option></select>
+
+<div id="mojaPoruka">
+<label>Tvoja poruka</label>
+<textarea id="mojTekst" rows="4" placeholder="Napiši svoju poruku..."></textarea>
+</div>
+
+<label>Ukras</label>
+<select id="ukras"><option>Baloni</option><option>Srca</option><option>Konfete</option><option>Ništa</option></select>
+
+<label>Tvoja fotka (nije obavezno)</label>
+<input id="slika" type="file" accept="image/*">
+
+<div class="check"><input id="prikaziDatum" type="checkbox" checked> Prikaži datum &nbsp; <input id="glazba" type="checkbox"> Glazba 🎵 (melodija)</div>
+
+<button class="mainbtn" onclick="pokazi()">✨ Pokaži čestitku</button>
+</div>
+
+<div id="previewCard">
+<div id="animBox" style="font-size:30px"></div>
+<div id="prevEmoji">🎂</div>
+<div id="prevTitle">Sretan rođendan!</div>
+<div id="prevText"></div>
+<img id="prevImg">
+<div id="prevSign"></div>
+<div id="prevDate"></div>
+<div class="noPrint" style="margin-top:15px">
+<button class="smallbtn" style="background:#25D366;color:white" onclick="saljiWhatsApp()">💬 Pošalji na WhatsApp</button>
+<button class="smallbtn" style="background:#0084ff;color:white" onclick="podijeli()">📤 Podijeli bilo gdje</button>
+<button class="smallbtn" style="background:#eee" onclick="kopiraj()">📋 Kopiraj tekst</button>
+<button class="smallbtn" style="background:#333;color:white" onclick="window.print()">🖨️ Isprintaj</button>
+<br>
+<button class="smallbtn" style="background:white" onclick="novaVerzija()">🔄 Nova verzija</button>
+</div>
 </div>
 
 <script>
-let izborPovod = '🎂 Rođendan';
-let izborPoruka = 'Želim ti sve najbolje, puno sreće, zdravlja i ljubavi! 💖';
-
-function odaberi(btn, grupa, vrijednost){
-  let gumbi = document.querySelectorAll('.' + grupa);
-  gumbi.forEach(b => b.classList.remove('aktivan'));
-  btn.classList.add('aktivan');
-  if(grupa == 'povod') izborPovod = vrijednost;
-  if(grupa == 'poruka') izborPoruka = vrijednost;
+let mod = 'auto';
+function setMod(m){
+  mod = m;
+  document.getElementById('tabAuto').classList.toggle('aktivan', m=='auto');
+  document.getElementById('tabSam').classList.toggle('aktivan', m=='sam');
+  document.getElementById('mojaPoruka').style.display = m=='sam' ? 'block' : 'none';
 }
+function pokazi(){
+  let za = document.getElementById('zaKoga').value || 'Noa';
+  let od = document.getElementById('odKoga').value || 'Marko';
+  let prigoda = document.getElementById('prigoda').value;
+  let godina = document.getElementById('godina').value;
+  let odnos = document.getElementById('odnos').value;
+  let ton = document.getElementById('ton').value;
+  let duzina = document.getElementById('duzina').value;
+  let ukras = document.getElementById('ukras').value;
 
-function generiraj(){
-  let emoji = izborPovod.split(' ')[0];
-  document.getElementById('cardEmoji').innerText = emoji;
-  document.getElementById('cardNaslov').innerText = izborPovod + '!';
-  document.getElementById('cardTekst').innerText = izborPoruka;
-  document.getElementById('card').style.display = 'block';
-  document.getElementById('card').scrollIntoView({behavior:'smooth'});
-}
+  let emoji = prigoda=='Rođendan'?'🎂':prigoda=='Božić'?'🎄':prigoda=='Nova godina'?'🎉':prigoda=='Valentinovo'?'💌':prigoda=='Matura'?'🎓':prigoda=='Vjenčanje'?'💍':'❤️';
+  let naslov = prigoda=='Rođendan' ? 'Sretan rođendan!' : prigoda=='Božić' ? 'Sretan Božić!' : prigoda=='Nova godina' ? 'Sretna Nova godina!' : prigoda=='Valentinovo' ? 'Sretno Valentinovo!' : prigoda=='Matura' ? 'Bravo za maturu!' : prigoda=='Vjenčanje' ? 'Sretno vjenčanje!' : 'Samo za tebe!';
 
-function posalji(){
-  let tekst = document.getElementById('cardNaslov').innerText + ' ' + document.getElementById('cardTekst').innerText + ' S ljubavlju, Zura 💖';
-  let link = 'https://wa.me/?text=' + encodeURIComponent(tekst);
-  window.open(link, '_blank');
+  let tekst = '';
+  if(mod=='sam'){
+    tekst = document.getElementById('mojTekst').value || 'Želim ti sve najbolje!';
+  } else {
+    let pocetak = ton=='Smiješno' ? `Draga ${za}, ` : ton=='Slatko' ? `Draga ${za}, ` : `Draga ${za}, `;
+    let sredina = '';
+    if(prigoda=='Rođendan'){
+      if(ton=='Smiješno') sredina = `čestitam ti ${godina ? godina+'. ' : ''}rođendan! Još jedna godina, još više fora i još više torte! Kao ${odnos.toLowerCase()} ti želim da ti se ostvare sve želje, a i da mi daš komad torte! 🎂`;
+      else if(ton=='Slatko') sredina = `sretan ti ${godina ? godina+'. ' : ''}rođendan! Ti si najbolji/a ${odnos.toLowerCase()} na svijetu i želim ti puno sreće, zdravlja i ljubavi!`;
+      else if(ton=='Emotivno') sredina = `sretan ti ${godina ? godina+'. ' : ''}rođendan! Hvala ti što postojiš i što si mi tako dobar/a ${odnos.toLowerCase()}. Želim ti da ti ova godina bude najbolja do sad.`;
+      else sredina = `sretan rođendan! Sve najbolje!`;
+    } else {
+      sredina = `želim ti sve najbolje za ${prigoda.toLowerCase()}! Puno sreće, zdravlja i ljubavi, od tvog ${odnos.toLowerCase()}.`;
+    }
+    if(duzina=='Duga') sredina += ` Neka ti svaki dan bude pun smijeha, dobrih ljudi i lijepih trenutaka. Zaslužio/a si samo najbolje!`;
+    if(duzina=='Kratka') sredina = sredina.split('.')[0] + '.';
+    tekst = pocetak + sredina;
+  }
+
+  document.getElementById('prevEmoji').innerText = emoji;
+  document.getElementById('prevTitle').innerText = naslov + ' ' + za + '!';
+  document.getElementById('prevText').innerText = tekst;
+  document.getElementById('prevSign').innerText = 'S ljubavlju, ' + od + ' 💖';
+  document.getElementById('prevDate').innerText = document.getElementById('prikaziDatum').checked ? new Date().toLocaleDateString('hr-HR') : '';
+  document.getElementById('animBox').innerText = ukras=='Baloni'?'🎈 🎈 🎈':ukras=='Srca'?'❤️ 💖 ❤️':ukras=='Konfete'?'🎉 ✨ 🎉':'';
+  document.getElementById('previewCard').style.display = 'block';
+  document.getElementById('previewCard').scrollIntoView({behavior:'smooth'});
+
+  let file = document.getElementById('slika').files[0];
+  if(file){
+    let r = new FileReader();
+    r.onload = e => { let img=document.getElementById('prevImg'); img.src=e.target.result; img.style.display='block'; };
+    r.readAsDataURL(file);
+  }
+  if(document.getElementById('glazba').checked){
+    try{ let ctx=new (window.AudioContext||window.webkitAudioContext)(); [523,659,784,1046].forEach((f,i)=>{ let o=ctx.createOscillator(), g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=f; g.gain.value=0.1; o.start(ctx.currentTime+i*0.2); o.stop(ctx.currentTime+i*0.2+0.3); }); }catch(e){}
+  }
 }
+function uzmiTekst(){
+  return document.getElementById('prevTitle').innerText + '\n\n' + document.getElementById('prevText').innerText + '\n\n' + document.getElementById('prevSign').innerText;
+}
+function saljiWhatsApp(){ window.open('https://wa.me/?text=' + encodeURIComponent(uzmiTekst()), '_blank'); }
+async function podijeli(){
+  let t = uzmiTekst();
+  if(navigator.share){ try{ await navigator.share({title:'ZuraWish čestitka', text:t}); }catch(e){ kopiraj(); } }
+  else { kopiraj(); }
+}
+function kopiraj(){ navigator.clipboard.writeText(uzmiTekst()); alert('Kopirano! Sad zalijepi gdje hoćeš ❤️'); }
+function novaVerzija(){ pokazi(); }
 </script>
 </body>
 </html>
