@@ -3,65 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZuraWish ✨ - Generator čestitki</title>
+<title>ZuraWish ✨</title>
 <style>
-body{font-family:Arial,sans-serif;background:#fff0f5;margin:0;padding:20px;text-align:center}
-h1{color:#ff4d8d;font-size:38px;margin-bottom:5px}
-.box{background:white;max-width:500px;margin:15px auto;padding:20px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.1)}
-input,select,textarea{width:90%;padding:12px;margin:7px 0;border-radius:10px;border:2px solid #ffb3cd;font-size:16px}
-button{padding:13px 20px;border:none;border-radius:12px;background:#ff4d8d;color:white;font-size:17px;cursor:pointer;margin-top:10px}
-#card{display:none;max-width:500px;margin:20px auto;background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffecd2);padding:30px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
-#card h2{font-size:32px;color:#d6336c;margin:0}
+body{font-family:Arial,sans-serif;background:#fff0f5;margin:0;padding:15px;text-align:center}
+h1{color:#ff4d8d;font-size:38px;margin:10px 0 5px 0}
+p{color:#666}
+.box{background:white;max-width:520px;margin:15px auto;padding:18px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.1)}
+h3{color:#ff4d8d;margin:15px 0 8px 0}
+.btn{padding:11px 14px;margin:5px;border:2px solid #ffb3cd;border-radius:20px;background:#fff0f5;font-size:16px;cursor:pointer}
+.btn.aktivan{background:#ff4d8d;color:white;border-color:#ff4d8d}
+#generiraj{padding:14px 22px;border:none;border-radius:12px;background:#ff4d8d;color:white;font-size:18px;cursor:pointer;margin-top:15px;width:90%}
+#card{display:none;max-width:520px;margin:20px auto;background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffecd2);padding:28px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+#card h2{font-size:30px;color:#d6336c;margin:5px 0}
 #card p{font-size:19px;color:#333;line-height:1.5}
-.emoji{font-size:50px}
+#posalji{display:block;width:90%;margin:12px auto 0 auto;padding:14px;border:none;border-radius:12px;background:#25D366;color:white;font-size:18px;cursor:pointer}
 </style>
 </head>
 <body>
 <h1>💖 ZuraWish 💖</h1>
-<p>Napravi čestitku za nekoga!</p>
+<p>Samo klikaj - ne moraš ništa pisati!</p>
 
 <div class="box">
-<input id="zaKoga" placeholder="Za koga? npr. Ana">
-<input id="odKoga" placeholder="Od koga? npr. Zura">
-<select id="povod">
-<option>🎂 Rođendan</option>
-<option>🎄 Božić</option>
-<option>🎉 Nova godina</option>
-<option>💌 Valentinovo</option>
-<option>🎓 Matura / Škola</option>
-<option>❤️ Samo tako</option>
-</select>
-<textarea id="poruka" rows="3" placeholder="Tvoja poruka... npr. Želim ti sve najbolje!"></textarea>
-<br>
-<button onclick="generiraj()">Generiraj čestitku ✨</button>
+<h3>1. Odaberi povod:</h3>
+<button class="btn povod" onclick="odaberi(this,'povod','🎂 Rođendan')">🎂 Rođendan</button>
+<button class="btn povod" onclick="odaberi(this,'povod','🎄 Božić')">🎄 Božić</button>
+<button class="btn povod" onclick="odaberi(this,'povod','🎉 Nova godina')">🎉 Nova godina</button>
+<button class="btn povod" onclick="odaberi(this,'povod','💌 Valentinovo')">💌 Valentinovo</button>
+<button class="btn povod" onclick="odaberi(this,'povod','🎓 Matura')">🎓 Matura</button>
+<button class="btn povod" onclick="odaberi(this,'povod','❤️ Samo tako')">❤️ Samo tako</button>
+
+<h3>2. Odaberi poruku:</h3>
+<button class="btn poruka" onclick="odaberi(this,'poruka','Želim ti sve najbolje, puno sreće, zdravlja i ljubavi! 💖')">Sve najbolje 💖</button>
+<button class="btn poruka" onclick="odaberi(this,'poruka','Neka ti se ostvare sve želje! Ti si najbolji/a! ✨')">Neka se ostvare želje ✨</button>
+<button class="btn poruka" onclick="odaberi(this,'poruka','Hvala ti što postojiš! Najbolji/a si! 🥰')">Hvala ti što postojiš 🥰</button>
+<button class="btn poruka" onclick="odaberi(this,'poruka','Sretno! Uživaj u svom danu, zaslužio/a si najbolje! 🎉')">Uživaj u danu 🎉</button>
+
+<button id="generiraj" onclick="generiraj()">Generiraj čestitku ✨</button>
 </div>
 
 <div id="card">
-<div class="emoji" id="cardEmoji">🎂</div>
+<div style="font-size:55px" id="cardEmoji">🎂</div>
 <h2 id="cardNaslov"></h2>
 <p id="cardTekst"></p>
-<p><b id="cardOd"></b></p>
-<button onclick="kopiraj()">Kopiraj čestitku 📋</button>
+<p><b>S ljubavlju, Zura 💖</b></p>
+<button id="posalji" onclick="posalji()">Pošalji na WhatsApp 💬</button>
 </div>
 
 <script>
+let izborPovod = '🎂 Rođendan';
+let izborPoruka = 'Želim ti sve najbolje, puno sreće, zdravlja i ljubavi! 💖';
+
+function odaberi(btn, grupa, vrijednost){
+  let gumbi = document.querySelectorAll('.' + grupa);
+  gumbi.forEach(b => b.classList.remove('aktivan'));
+  btn.classList.add('aktivan');
+  if(grupa == 'povod') izborPovod = vrijednost;
+  if(grupa == 'poruka') izborPoruka = vrijednost;
+}
+
 function generiraj(){
-  let za = document.getElementById('zaKoga').value || 'Draga osoba';
-  let od = document.getElementById('odKoga').value || 'Tvoj prijatelj';
-  let povod = document.getElementById('povod').value;
-  let poruka = document.getElementById('poruka').value || 'Želim ti sve najbolje, puno sreće, zdravlja i ljubavi!';
-  let emoji = povod.split(' ')[0];
+  let emoji = izborPovod.split(' ')[0];
   document.getElementById('cardEmoji').innerText = emoji;
-  document.getElementById('cardNaslov').innerText = povod + ' - ' + za + '!';
-  document.getElementById('cardTekst').innerText = poruka;
-  document.getElementById('cardOd').innerText = 'S ljubavlju, ' + od + ' 💖';
+  document.getElementById('cardNaslov').innerText = izborPovod + '!';
+  document.getElementById('cardTekst').innerText = izborPoruka;
   document.getElementById('card').style.display = 'block';
   document.getElementById('card').scrollIntoView({behavior:'smooth'});
 }
-function kopiraj(){
-  let t = document.getElementById('cardNaslov').innerText + '\n' + document.getElementById('cardTekst').innerText + '\n' + document.getElementById('cardOd').innerText;
-  navigator.clipboard.writeText(t);
-  alert('Kopirano! Sad možeš zalijepiti u WhatsApp ❤️');
+
+function posalji(){
+  let tekst = document.getElementById('cardNaslov').innerText + ' ' + document.getElementById('cardTekst').innerText + ' S ljubavlju, Zura 💖';
+  let link = 'https://wa.me/?text=' + encodeURIComponent(tekst);
+  window.open(link, '_blank');
 }
 </script>
 </body>
